@@ -10,7 +10,7 @@ public class ProductRequestDto {
 	private double price;
 	private LocalDate mfgDate;
 	private LocalDate expDate;
-	private LocalDateTime registraDateTime;
+	private LocalDateTime registrationDateTime;
 	
 	public int getId() {
 		return id;
@@ -42,15 +42,19 @@ public class ProductRequestDto {
 	public void setExpDate(LocalDate expDate) {
 		this.expDate = expDate;
 	}
-	public LocalDateTime getRegistraDateTime() {
-		return registraDateTime;
+	public LocalDateTime getRegistrationDateTime() {
+		return registrationDateTime;
 	}
-	public void setRegistraDateTime() {
-		this.registraDateTime = LocalDateTime.now();
+	public void setRegistrationDateTime() {
+		this.registrationDateTime = LocalDateTime.now();
 	}
 	@Override
 	public String toString() {
 		return "ProductRequestDto [id=" + id + ", name=" + name + ", price=" + price + ", mfgDate=" + mfgDate
 				+ ", expDate=" + expDate + "]";
+	}
+	public void setRegistrationDateTime(LocalDateTime registrationDateTime) {
+		this.registrationDateTime = registrationDateTime;
+		
 	}
 }

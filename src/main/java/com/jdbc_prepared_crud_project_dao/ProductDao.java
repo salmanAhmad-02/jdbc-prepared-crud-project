@@ -12,23 +12,25 @@ public class ProductDao {
 	
 	public static boolean existById(int id){
 		
+		String existQuery = "SELECT EXISTS (SELECT 1 FROM products WHERE id = ?)";
+		
 		try(Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection()){
-			
-			String existQuery = "SELECT EXISTS (SELECT 1 FROM registrations WHERE id = ? LIMIT 1)"; 
 			
 			PreparedStatement ps = connection.prepareStatement(existQuery);
 			ps.setInt(1, id);
 			
 			try(ResultSet rs = ps.executeQuery()){
-				return rs.next();
+				
+				if (rs.next()) {
+	                return rs.getBoolean(1);
+	            }
 			}
 			
 		} catch (ClassNotFoundException | SQLException | IOException e) {
 			
 			e.printStackTrace();
-			return false;
 		}
-		
+		return false;
 	}
 
 }
