@@ -45,8 +45,8 @@ public class ProductRequestDto {
 	public LocalDateTime getRegistraDateTime() {
 		return registraDateTime;
 	}
-	public void setRegistraDateTime(LocalDateTime registraDateTime) {
-		this.registraDateTime = registraDateTime;
+	public void setRegistraDateTime() {
+		this.registraDateTime = LocalDateTime.now();
 	}
 	@Override
 	public String toString() {
