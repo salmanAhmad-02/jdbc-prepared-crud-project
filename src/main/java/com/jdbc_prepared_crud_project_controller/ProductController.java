@@ -1,5 +1,6 @@
 package com.jdbc_prepared_crud_project_controller;
 
+import java.util.List;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.InputMismatchException;
@@ -71,6 +72,18 @@ public class ProductController {
 			}
 		}catch (InputMismatchException e) {
 			System.out.println("Please enter a valid numeric product ID.");
+		}
+	}
+	public void  getAllProducts() {
+		
+		DisplayProductDao displayProductDao = new DisplayProductDao();
+		List<ProductResponseDto> productList = displayProductDao.findAll();
+		
+		if(!productList.isEmpty()) {
+			productList.forEach(System.out::println);
+		}
+		else {
+			System.out.println("No Product record exist.");
 		}
 	}
 }

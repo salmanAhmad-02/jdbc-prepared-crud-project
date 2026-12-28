@@ -12,6 +12,7 @@ public class App {
 		ProductController controller = new ProductController(productService);
 		
 //		controller.addProduct();
-		controller.getProductById();
+//		controller.getProductById();
+		controller.getAllProducts();
 	}
 }
