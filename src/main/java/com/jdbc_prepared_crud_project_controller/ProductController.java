@@ -2,9 +2,12 @@ package com.jdbc_prepared_crud_project_controller;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
+import com.jdbc_prepared_crud_project_dao.DisplayProductDao;
 import com.jdbc_prepared_crud_project_dto.ProductRequestDto;
+import com.jdbc_prepared_crud_project_dto.ProductResponseDto;
 import com.jdbc_prepared_crud_project_service.ProductService;
 
 public class ProductController {
@@ -54,5 +57,20 @@ public class ProductController {
 			System.out.println(e.getMessage());
 		}
 	}
-
+	public void getProductById() {
+		
+		try(Scanner scanner = new Scanner(System.in)){
+			System.out.println("Enter Product id : ");
+			int id = scanner.nextInt();
+			DisplayProductDao displayProductDao = new DisplayProductDao();
+			ProductResponseDto responseDto = displayProductDao.findById(id);
+			if(responseDto != null) {
+				System.out.println(responseDto);
+			}else {
+				System.out.println("Product with "+id+" not exist");
+			}
+		}catch (InputMismatchException e) {
+			System.out.println("Please enter a valid numeric product ID.");
+		}
+	}
 }
