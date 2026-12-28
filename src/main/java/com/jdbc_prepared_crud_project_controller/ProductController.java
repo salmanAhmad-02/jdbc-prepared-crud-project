@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+import com.jdbc_prepared_crud_project_dao.DeleteProductDao;
 import com.jdbc_prepared_crud_project_dao.DisplayProductDao;
 import com.jdbc_prepared_crud_project_dto.ProductRequestDto;
 import com.jdbc_prepared_crud_project_dto.ProductResponseDto;
@@ -68,7 +69,7 @@ public class ProductController {
 			if(responseDto != null) {
 				System.out.println(responseDto);
 			}else {
-				System.out.println("Product with "+id+" not exist");
+				System.out.println("Product with id : "+id+" not exist");
 			}
 		}catch (InputMismatchException e) {
 			System.out.println("Please enter a valid numeric product ID.");
@@ -84,6 +85,24 @@ public class ProductController {
 		}
 		else {
 			System.out.println("No Product record exist.");
+		}
+	}
+	public void deleteProductById() {
+		
+		try(Scanner scanner = new Scanner(System.in)){
+			
+			System.out.println("Enter Product id : ");
+			int id = scanner.nextInt();
+			boolean res = new DeleteProductDao().deleteById(id);
+			if(res) {
+				System.out.println("Product deleted Sucessfully");
+			}
+			else {
+				System.out.println("Something went wrong or product with id : "+id+ " does not exist. ");
+			}
+			
+		}catch (InputMismatchException e) {
+			System.out.println("Please enter a valid numeric product ID.");
 		}
 	}
 }

@@ -13,6 +13,7 @@ public class App {
 		
 //		controller.addProduct();
 //		controller.getProductById();
-		controller.getAllProducts();
+//		controller.getAllProducts();
+		controller.deleteProductById();
 	}
 }
