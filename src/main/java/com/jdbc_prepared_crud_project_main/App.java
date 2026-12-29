@@ -13,7 +13,9 @@ public class App {
 		
 //		controller.addProduct();
 //		controller.getProductById();
-//		controller.getAllProducts();
-		controller.deleteProductById();
+		controller.getAllProducts();
+//		controller.deleteProductById();
+		
+//		controller.uodateProductExpDateById();
 	}
 }

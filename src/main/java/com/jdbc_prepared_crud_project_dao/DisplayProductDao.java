@@ -12,10 +12,23 @@ import java.util.ArrayList;
 
 import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
 import com.jdbc_prepared_crud_project_dto.ProductResponseDto;
-
+/**
+ * @author SALMAN AHMAD
+ * @see DisplayProductDao
+ * @see ProductController
+ * 
+ * This class directly communicate with the data base and provide methods to fetch records.
+ */
 public class DisplayProductDao {
 
-	public ProductResponseDto findById(int id) {
+	/**
+	 * 
+	 * @param id
+	 * @return ProductResposeDto
+	 * 
+	 * This method is used to fetch the record of product with the given id.
+	 */
+	public ProductResponseDto displayById(int id) {
 
 		String selectQuery = "SELECT * FROM products where id = ?";
 
@@ -49,8 +62,15 @@ public class DisplayProductDao {
 		}
 		return null;
 	}
-
-	public List<ProductResponseDto> findAll() {
+	
+	/**
+	 * 
+	 * @return List<ProductResponseDto>
+	 * 
+	 * 
+	 * This method is used to get all the record of the database binded in List collection.
+	 */
+	public List<ProductResponseDto> displayAll() {
 		
 		List<ProductResponseDto> products = new ArrayList<>();
 		String query = "SELECT * FROM products";
@@ -70,7 +90,8 @@ public class DisplayProductDao {
 				responseDto.setMfgDate(mfgDate);
 				LocalDate expDate = rs.getDate("expDate").toLocalDate();
 				responseDto.setExpDate(expDate);
-				
+				LocalDateTime registerDateTime = rs.getTimestamp("registrationDateTime").toLocalDateTime();
+				responseDto.setRegistrationDateTime(registerDateTime);
 				
 				products.add(responseDto);
 			}

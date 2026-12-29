@@ -6,9 +6,22 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
+/**
+ * @author SALMAN AHMAD
+ * @see ProductService
+ * @see ProductController
+ * 
+ * This Class is directly communicate with database.
+ */
 
 public class DeleteProductDao {
-	
+	/**
+	 * 
+	 * @param id
+	 * @return boolean
+	 * 
+	 * This method is used to delete the product from database using the product id.
+	 */
 	public boolean deleteById(int id) {
 		String deleteQuery = "DELETE FROM products WHERE id = ? ";
 		
