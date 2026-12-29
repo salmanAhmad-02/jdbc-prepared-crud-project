@@ -100,7 +100,7 @@ public class ProductController {
 		}
 	}
 
-	public void uodateProductExpDateById() {
+	public void updateProductExpDateById() {
 
 		UpdateProductDao updateProductDao = new UpdateProductDao();
 
@@ -109,5 +109,23 @@ public class ProductController {
 		String msgString = res ? "Data updated " : "Check your id , or something went wrong";
 
 		System.out.println(msgString);
+	}
+
+	public void updateProductPriceById() {
+
+		try (Scanner scanner = new Scanner(System.in)) {
+			System.out.println("Enter Product id : ");
+			int id = scanner.nextInt();
+
+			System.out.println("Enter New Price : ");
+			double price = scanner.nextDouble();
+
+			String msg = productService.updateProductPriceById(id, price);
+
+			System.out.println(msg);
+
+		} catch (InputMismatchException e) {
+			e.printStackTrace();
+		}
 	}
 }

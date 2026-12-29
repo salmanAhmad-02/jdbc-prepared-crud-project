@@ -8,8 +8,6 @@ import java.time.LocalDate;
 
 import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
 
-
-
 /**
  * @author SALMAN AHMAD
  * 
@@ -24,27 +22,44 @@ public class UpdateProductDao {
 	 * @param expd
 	 * @return boolean
 	 * 
-	 * This method is responsible to update the product expire date if valid id is passed.
+	 *         This method is responsible to update the product expire date if valid
+	 *         id is passed.
 	 */
 	public boolean updateProductExpDateById(int id, LocalDate expd) {
-		
+
 		String updateExpdQuery = "update products set expDate = ? where id = ?";
-		
-		try(Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection();
-				PreparedStatement ps = connection.prepareStatement(updateExpdQuery)){
-			
+
+		try (Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection();
+				PreparedStatement ps = connection.prepareStatement(updateExpdQuery)) {
+
 			ps.setObject(1, expd);
 			ps.setInt(2, id);
-			
+
 			int a = ps.executeUpdate();
-			
+
 			return a > 0;
-			
+
 		} catch (ClassNotFoundException | SQLException | IOException e) {
-			
+
 			e.printStackTrace();
 		}
-		
+
 		return false;
+	}
+
+	public boolean updateProductPriceById(int id, double price)
+			throws ClassNotFoundException, SQLException, IOException {
+
+		String updatePriceQuery = "update products set price = ? where id = ?";
+		try (Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection();
+				PreparedStatement ps = connection.prepareStatement(updatePriceQuery)) {
+			ps.setDouble(1, price);
+			ps.setInt(2, id);
+
+			int a = ps.executeUpdate();
+
+			return a > 0;
+
+		}
 	}
 }
