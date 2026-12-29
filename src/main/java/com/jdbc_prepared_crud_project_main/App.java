@@ -11,9 +11,9 @@ public class App {
 		ProductService productService = new ProductService();
 		ProductController controller = new ProductController(productService);
 		
-//		controller.addProduct();
+		controller.addProduct();
 //		controller.getProductById();
-		controller.getAllProducts();
+//		controller.getAllProducts();
 //		controller.deleteProductById();
 		
 //		controller.uodateProductExpDateById();

@@ -12,7 +12,7 @@ public class ValidateProduct {
 	public static void validateName(String name) throws InvalidProductNameException {
 
 		if (name == null || name.isBlank() || !name.matches("[A-Za-z0-9 .()_+&-]+")) {
-			throw new InvalidProductNameException("Ivalid name passed.");
+			throw new InvalidProductNameException("Invalid name passed.");
 		}
 	}
 
