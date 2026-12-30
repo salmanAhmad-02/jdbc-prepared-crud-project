@@ -9,8 +9,24 @@ import java.time.LocalDateTime;
 import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
 import com.jdbc_prepared_crud_project_dto.ProductRequestDto;
 
+/**
+ * This is InsertProductDao class is communicate directly with the database and help to perform product insertion.
+ * 
+ * @see InsertProductDao
+ * @see BuildConnectionToDataBase
+ * @see ProductService
+ * @see ValidateProduct
+ * @see ProductController
+ * 
+ * @author SALMAN AHMAD
+ */
 public class InsertProductDao {
-
+	
+	/**
+	 * 
+	 * @param productRequestDto
+	 * This method take parameter of ProductRequestDto type object. 
+	 */
 	public static void save(ProductRequestDto productRequestDto) {
 
 		try (Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection()) {
@@ -36,6 +52,5 @@ public class InsertProductDao {
 
 			e.printStackTrace();
 		}
-
 	}
 }

@@ -12,18 +12,19 @@ import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
  * @author SALMAN AHMAD
  * 
  * @see UpdateProductDao
+ * @see ProductService
  * @see ProductController
  * 
  */
 public class UpdateProductDao {
 	/**
-	 * 
+	 * This method is responsible to update the product expire date if valid
+	 *         id is passed.
 	 * @param id
 	 * @param expd
 	 * @return boolean
 	 * 
-	 *         This method is responsible to update the product expire date if valid
-	 *         id is passed.
+	 *         .
 	 */
 	public boolean updateProductExpDateById(int id, LocalDate expd) {
 
@@ -46,7 +47,18 @@ public class UpdateProductDao {
 
 		return false;
 	}
-
+	/**
+	 * This method is responsible to update product price by it's id.
+	 * 
+	 * @param id
+	 * @param price
+	 * @return boolean
+	 * @throws ClassNotFoundException
+	 * @throws SQLException
+	 * @throws IOException
+	 * 
+	
+	 */
 	public boolean updateProductPriceById(int id, double price)
 			throws ClassNotFoundException, SQLException, IOException {
 

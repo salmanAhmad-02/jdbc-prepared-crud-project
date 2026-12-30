@@ -22,11 +22,11 @@ import com.jdbc_prepared_crud_project_dto.ProductResponseDto;
 public class DisplayProductDao {
 
 	/**
+	 * This method is used to fetch the record of product with the given id.
 	 * 
 	 * @param id
 	 * @return ProductResposeDto
-	 * 
-	 * This method is used to fetch the record of product with the given id.
+	 *  
 	 */
 	public ProductResponseDto displayById(int id) {
 
@@ -64,16 +64,15 @@ public class DisplayProductDao {
 	}
 	
 	/**
+	 *  This method is used to get all the record of the database binded in List collection.
 	 * 
 	 * @return List<ProductResponseDto>
 	 * 
-	 * 
-	 * This method is used to get all the record of the database binded in List collection.
 	 */
 	public List<ProductResponseDto> displayAll() {
 		
-		List<ProductResponseDto> products = new ArrayList<>();
 		String query = "SELECT * FROM products";
+		List<ProductResponseDto> products = new ArrayList<>();
 		
 		try(Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection();
 				PreparedStatement ps = connection.prepareStatement(query);

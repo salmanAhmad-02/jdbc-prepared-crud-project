@@ -10,9 +10,24 @@ import com.jdbc_prepared_crud_project_exceptions.InvalidProductExpiryDateExcepti
 import com.jdbc_prepared_crud_project_exceptions.InvalidProductManfactureDateException;
 import com.jdbc_prepared_crud_project_exceptions.InvalidProductNameException;
 import com.jdbc_prepared_crud_project_exceptions.InvalidProductPriceException;
-
+/**
+ * @see ProductService
+ * @see ProductRequestDto
+ * @see InsertProductDao
+ * @see UpdateProductDao
+ * @see ValidateProduct
+ * @see InvalidProductNameException
+ * @see InvalidProductPriceException
+ * @see InvalidProductManfactureDateException
+ * @see InvalidProductExpiryDateException
+ * 
+ * @author SALMAN AHMAD
+ */
 public class ProductService {
-
+	/**
+	 * This method communicates  with ProductController and InsertProductDao 
+	 * @param productRequestDto
+	 */
 	public void saveProduct(ProductRequestDto productRequestDto) {
 		try {
 			ValidateProduct.validateName(productRequestDto.getName());
@@ -28,7 +43,14 @@ public class ProductService {
 			e.printStackTrace();
 		}
 	}
-
+	/**
+	 * This method allow the controller class to update the price of the existing product in the database by
+	 * passing the {@code id} and the updated price of the product as {@code price}.
+	 * @param id
+	 * @param price
+	 * @return String 
+	 * Massage to the controller class. 
+	 */
 	public String updateProductPriceById(int id, double price) {
 
 		UpdateProductDao updateProductDao = new UpdateProductDao();
@@ -42,7 +64,6 @@ public class ProductService {
 		} catch (InvalidProductPriceException | ClassNotFoundException | SQLException | IOException e) {
 			e.printStackTrace();
 			return e.getMessage();
-
 		}
 	}
 }

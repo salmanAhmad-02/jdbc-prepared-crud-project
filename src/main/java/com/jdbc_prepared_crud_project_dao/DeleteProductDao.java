@@ -7,11 +7,13 @@ import java.sql.SQLException;
 
 import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
 /**
+ * This Class is directly communicate with database.
+ * 
  * @author SALMAN AHMAD
  * @see ProductService
  * @see ProductController
  * 
- * This Class is directly communicate with database.
+ * 
  */
 
 public class DeleteProductDao {
