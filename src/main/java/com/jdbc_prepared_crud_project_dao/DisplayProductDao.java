@@ -15,7 +15,7 @@ import com.jdbc_prepared_crud_project_dto.ProductResponseDto;
 /**
  * @author SALMAN AHMAD
  * @see DisplayProductDao
- * @see ProductController
+ * @see InsertProductController
  * 
  * This class directly communicate with the data base and provide methods to fetch records.
  */

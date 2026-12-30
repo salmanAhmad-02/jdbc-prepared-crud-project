@@ -11,7 +11,7 @@ import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
  * 
  * @author SALMAN AHMAD
  * @see ProductService
- * @see ProductController
+ * @see InsertProductController
  * 
  * 
  */

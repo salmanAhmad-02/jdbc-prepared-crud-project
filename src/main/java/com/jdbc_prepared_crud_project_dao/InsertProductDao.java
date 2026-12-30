@@ -16,7 +16,7 @@ import com.jdbc_prepared_crud_project_dto.ProductRequestDto;
  * @see BuildConnectionToDataBase
  * @see ProductService
  * @see ValidateProduct
- * @see ProductController
+ * @see InsertProductController
  * 
  * @author SALMAN AHMAD
  */

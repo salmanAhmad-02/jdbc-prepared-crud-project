@@ -13,7 +13,7 @@ import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
  * 
  * @see UpdateProductDao
  * @see ProductService
- * @see ProductController
+ * @see InsertProductController
  * 
  */
 public class UpdateProductDao {

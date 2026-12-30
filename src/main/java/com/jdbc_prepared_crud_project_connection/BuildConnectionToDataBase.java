@@ -8,7 +8,18 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+/**
+ * @author SALMAN AHMAD
+ */
 public class BuildConnectionToDataBase {
+	
+	/**
+	 * 
+	 * @return
+	 * @throws ClassNotFoundException
+	 * @throws SQLException
+	 * @throws IOException
+	 */
 
 	public static Connection makeMyDatabaseConnection()
 	        throws ClassNotFoundException, SQLException, IOException {
