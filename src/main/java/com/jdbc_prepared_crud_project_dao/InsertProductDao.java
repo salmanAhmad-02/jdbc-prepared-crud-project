@@ -5,12 +5,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import com.jdbc_prepared_crud_project_connection.BuildConnectionToDataBase;
 import com.jdbc_prepared_crud_project_dto.ProductRequestDto;
 
 /**
- * This is InsertProductDao class is communicate directly with the database and help to perform product insertion.
+ * This is InsertProductDao class is communicate directly with the database and
+ * help to perform product insertion.
  * 
  * @see InsertProductDao
  * @see BuildConnectionToDataBase
@@ -21,19 +23,19 @@ import com.jdbc_prepared_crud_project_dto.ProductRequestDto;
  * @author SALMAN AHMAD
  */
 public class InsertProductDao {
-	
+
+	private static final String INSERTQUERY = "insert into products(name,price,mfgDate,expDate,registrationDateTime) values(?,?,?,?,?)";
+
 	/**
 	 * 
-	 * @param productRequestDto
-	 * This method take parameter of ProductRequestDto type object. 
+	 * @param productRequestDto This method take parameter of ProductRequestDto type
+	 *                          object.
 	 */
-	public static void save(ProductRequestDto productRequestDto) {
+	public void saveProduct(ProductRequestDto productRequestDto) {
 
 		try (Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection()) {
 
-			String insertQueryString = "insert into products(name,price,mfgDate,expDate,registrationDateTime) values(?,?,?,?,?)";
-
-			try (PreparedStatement ps = connection.prepareStatement(insertQueryString)) {
+			try (PreparedStatement ps = connection.prepareStatement(INSERTQUERY)) {
 
 				ps.setString(1, productRequestDto.getName());
 				ps.setDouble(2, productRequestDto.getPrice());
@@ -52,5 +54,38 @@ public class InsertProductDao {
 
 			e.printStackTrace();
 		}
+	}
+
+	public int[] saveMultipleProducts(List<ProductRequestDto> dtos) {
+
+		try (Connection connection = BuildConnectionToDataBase.makeMyDatabaseConnection();
+				PreparedStatement ps = connection.prepareStatement(INSERTQUERY)) {
+
+			for (ProductRequestDto productRequestDto : dtos) {
+
+				ps.setString(1, productRequestDto.getName());
+				ps.setDouble(2, productRequestDto.getPrice());
+				ps.setObject(3, productRequestDto.getMfgDate());
+				ps.setObject(4, productRequestDto.getExpDate());
+				ps.setObject(5, LocalDateTime.now());
+
+				ps.addBatch();
+			}
+			connection.setAutoCommit(false);
+			int[] a = ps.executeBatch();
+
+			if (a != null) {
+
+				connection.commit();
+				return a;
+			} else {
+				connection.rollback();
+				return null;
+			}
+		} catch (ClassNotFoundException | SQLException | IOException e) {
+
+			e.printStackTrace();
+		}
+		return null;
 	}
 }

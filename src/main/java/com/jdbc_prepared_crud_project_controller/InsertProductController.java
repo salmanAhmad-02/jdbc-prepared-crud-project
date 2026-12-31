@@ -46,4 +46,5 @@ public class InsertProductController {
 			System.out.println(e.getMessage());
 		}
 	}
+	
 }
