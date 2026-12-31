@@ -26,7 +26,7 @@ public class ValidateProduct {
 	public static void validateMfgDate(LocalDate mfgDate) throws InvalidProductManfactureDateException {
 		
 		if(mfgDate == null) {
-			throw new InvalidProductManfactureDateException("Manufacturing date is required");
+			throw new InvalidProductManfactureDateException("Manufacturing date is required.");
 		}
 		if(mfgDate.isAfter(LocalDate.now())){
 			throw new InvalidProductManfactureDateException("Manufacture date can't in future.");

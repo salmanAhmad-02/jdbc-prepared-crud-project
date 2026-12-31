@@ -12,6 +12,18 @@ public class ProductRequestDto {
 	private LocalDate expDate;
 	private LocalDateTime registrationDateTime;
 	
+	public ProductRequestDto() {}
+	
+	
+	
+	public ProductRequestDto(String name, double price, LocalDate mfgDate, LocalDate expDate) {
+		super();
+		this.name = name;
+		this.price = price;
+		this.mfgDate = mfgDate;
+		this.expDate = expDate;
+	}
+
 	public int getId() {
 		return id;
 	}

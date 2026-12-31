@@ -74,7 +74,7 @@ public class InsertProductDao {
 			connection.setAutoCommit(false);
 			int[] a = ps.executeBatch();
 
-			if (a != null) {
+			if (a.length == dtos.size()) {
 
 				connection.commit();
 				return a;

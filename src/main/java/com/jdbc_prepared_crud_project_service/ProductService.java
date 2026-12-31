@@ -26,9 +26,9 @@ import com.jdbc_prepared_crud_project_exceptions.InvalidProductPriceException;
  * @author SALMAN AHMAD
  */
 public class ProductService {
-	
+
 	private InsertProductDao insertProductDao = new InsertProductDao();
-	
+
 	/**
 	 * This method communicates with ProductController and InsertProductDao
 	 * 
@@ -76,22 +76,23 @@ public class ProductService {
 	}
 
 	public int[] insertMultipleProducts(List<ProductRequestDto> dtos) {
+		try {
+			for (ProductRequestDto productRequestDto : dtos) {
 
-		for (ProductRequestDto productRequestDto : dtos) {
-			try {
 				ValidateProduct.validateName(productRequestDto.getName());
 				ValidateProduct.validatePrice(productRequestDto.getPrice());
 				ValidateProduct.validateMfgDate(productRequestDto.getMfgDate());
 				ValidateProduct.validateExpDate(productRequestDto.getMfgDate(), productRequestDto.getExpDate());
-				
-			} catch (InvalidProductNameException | InvalidProductPriceException | InvalidProductManfactureDateException
-					| InvalidProductExpiryDateException e) {
-				
-				System.out.println(e.getMessage());
+
 			}
-			
+			return insertProductDao.saveMultipleProducts(dtos);
+
+		} catch (InvalidProductNameException | InvalidProductPriceException | InvalidProductManfactureDateException
+				| InvalidProductExpiryDateException e) {
+
+			System.out.println(e.getMessage());
 		}
-		int[] a = insertProductDao.saveMultipleProducts(dtos);
-		return a;
+
+		return null;
 	}
 }
